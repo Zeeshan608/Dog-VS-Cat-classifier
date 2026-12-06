@@ -4,14 +4,11 @@
 
 **A deep learning web app that tells you whether a picture shows a dog or a cat.**
 
-Built with transfer learning (MobileNetV2), served with Flask, and deployed for free on Vercel.
+Built with transfer learning (MobileNetV2) and served with Streamlit.
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-Lite-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/lite)
-[![Flask](https://img.shields.io/badge/Flask-Web%20App-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
-
-[**🚀 Live Demo**](https://YOUR-APP-NAME.vercel.app) · [**📓 Training Notebook**](dogs_vs_cats_classifier.ipynb)
+[![TensorFlow Lite](https://img.shields.io/badge/TensorFlow-Lite-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/lite)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 
 </div>
 
@@ -30,23 +27,22 @@ Built with transfer learning (MobileNetV2), served with Flask, and deployed for 
 ## ✨ Features
 
 - **Instant predictions:** upload a picture and get a result in seconds.
-- **Confidence scores:** see the dog and cat percentages, not just a label.
-- **Drag and drop:** works with JPG and PNG images on desktop and mobile.
-- **Lightweight model:** the TFLite model is only a few MB, so it runs on a free server.
-- **Dark mode support:** the page follows your device theme.
+- **Confidence score:** see how sure the model is, not just a label.
+- **Easy upload:** supports JPG, JPEG, and PNG images on desktop and mobile.
+- **Lightweight model:** the TFLite model is only a few MB, so it loads fast and runs on free hosting.
 
 ---
 
 ## 🧠 How It Works
 
 ```
- Picture ──► Resize to 224×224 ──► MobileNetV2 (pre-trained) ──► Dense layer ──► Dog or Cat
+Picture ──► Resize to 224×224 ──► MobileNetV2 (pre-trained) ──► Dense layer ──► Dog or Cat
 ```
 
-1. The browser shrinks your picture to 224 × 224 pixels and sends it to the server.
-2. The Flask back end passes it to the TFLite model.
-3. The model returns a number between 0 and 1. Close to **1** means **dog**, close to **0** means **cat**.
-4. The page shows the answer with confidence bars.
+1. You upload a picture in the app.
+2. The picture is resized to 224 × 224 pixels and normalized.
+3. The TFLite model returns a number between 0 and 1. Close to **1** means **dog**, close to **0** means **cat**.
+4. The app shows the predicted label with its confidence.
 
 ### Model details
 
@@ -68,23 +64,21 @@ Built with transfer learning (MobileNetV2), served with Flask, and deployed for 
 
 | Part | Tools |
 |---|---|
-| Model training | Python, TensorFlow, Keras, scikit-learn, pandas, NumPy |
+| Model training | Python, TensorFlow, Keras, scikit-learn, pandas, NumPy (Google Colab) |
 | Model format | TensorFlow Lite |
-| Back end | Flask, ai-edge-litert, Pillow |
-| Front end | HTML, CSS, JavaScript |
-| Hosting | Vercel (free Hobby plan) |
-| Training platform | Google Colab |
+| Web app | Streamlit, Pillow, NumPy |
+| Hosting | Streamlit Community Cloud |
 
 ---
 
 ## 📂 Project Structure
 
 ```
-dog-cat-vercel/
-├── app.py                          # Flask app: web page + /predict endpoint
-├── dog_cat.tflite                  # Trained TFLite model
-├── requirements.txt                # Python packages for deployment
-├── dogs_vs_cats_classifier.ipynb   # Notebook used to train the model
+dog-vs-cat-classifier/
+├── app.py              # Streamlit app
+├── dog_cat.tflite      # Trained TFLite model
+├── requirements.txt    # Python packages
+├── screenshot.png      # Preview image
 └── README.md
 ```
 
@@ -95,8 +89,8 @@ dog-cat-vercel/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dog-cat-vercel.git
-cd dog-cat-vercel
+git clone https://github.com/Zeeshan608/dog-vs-cat-classifier.git
+cd dog-vs-cat-classifier
 ```
 
 **2. Install the packages**
@@ -108,55 +102,23 @@ pip install -r requirements.txt
 **3. Start the app**
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-**4. Open your browser** at `http://127.0.0.1:5000`
+**4. Open your browser** at `http://localhost:8501`
 
-> If `ai-edge-litert` does not install on your computer, run the app on Linux or macOS, use WSL on Windows, or use the live demo instead.
-
----
-
-## 🏋️ Train the Model Yourself
-
-1. Open `dogs_vs_cats_classifier.ipynb` in [Google Colab](https://colab.research.google.com/).
-2. Turn on the GPU: **Runtime → Change runtime type → T4 GPU**.
-3. Upload your `kaggle.json` API key when the notebook asks for it.
-4. Run all cells in order.
-5. The last cell downloads `dog_cat.tflite`, which is the model the app uses.
+> Use Python 3.11 or 3.12. TensorFlow does not support newer versions yet.
 
 ---
 
-## ☁️ Deploy to Vercel
+## ☁️ Deploy on Streamlit Cloud
 
 1. Push this repository to GitHub.
-2. Sign in at [vercel.com](https://vercel.com/) with your GitHub account.
-3. Click **Add New → Project**, choose this repository, and click **Import**.
-4. Click **Deploy**. Vercel detects Flask automatically.
-
-Full TensorFlow is too large for Vercel, which is why this project uses the small TFLite model.
-
----
-
-## 📊 Dataset
-
-The model was trained on the [Dogs vs. Cats Redux: Kernels Edition](https://www.kaggle.com/c/dogs-vs-cats-redux-kernels-edition) dataset from Kaggle, which has 25,000 labeled training pictures (12,500 dogs and 12,500 cats).
+2. Sign in at [share.streamlit.io](https://share.streamlit.io/) with your GitHub account.
+3. Click **Create app**, choose this repository, and set the main file to `app.py`.
+4. Under **Advanced settings**, select **Python 3.12** (or 3.11).
+5. Click **Deploy**.
 
 ---
 
-## 🔮 Future Improvements
-
-- [ ] Fine-tune the top layers of MobileNetV2 for higher accuracy
-- [ ] Support more animal classes
-- [ ] Add a webcam mode for live predictions
-- [ ] Show a Grad-CAM heat map to explain what the model looks at
-
----
-
-## 👤 Author
-
-Zeeshan Ahmad
-
-
-
-</div>
+##
