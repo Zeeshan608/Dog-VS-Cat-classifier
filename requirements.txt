@@ -1,4 +1,4 @@
-flask
-pillow
+streamlit
+tensorflow-cpu
 numpy
-ai-edge-litert
+pillow
